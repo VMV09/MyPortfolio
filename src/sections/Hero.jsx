@@ -10,7 +10,8 @@ export const Hero = () => (
           <h1 className="hero-title"><span className="hero-greeting">Hey, I'm {profile.name}</span><br /><TextType text={[profile.title, "AI Systems Developer", "Computer Science Researcher", "Technical Presenter"]} typingSpeed={100} deletingSpeed={50} pauseDuration={1500} /></h1>
           <p className="max-w-xl text-lg leading-8 text-text-secondary">{profile.introduction}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="/#research-academic-contributions" className="rounded-xl bg-cta px-6 py-3 font-semibold text-cta-foreground transition-smooth hover:opacity-90">Explore Research</a>
+            <a href={profile.cvUrl} download="Vishruth_M_V_CV.pdf" className="rounded-xl bg-cta px-6 py-3 font-semibold text-cta-foreground transition-smooth hover:opacity-90">Download CV</a>
+            <a href="/#research-academic-contributions" className="rounded-xl border border-hairline/20 px-6 py-3 font-semibold transition-smooth hover:border-google-blue">Explore Research</a>
             <a href="/#projects" className="rounded-xl border border-hairline/20 px-6 py-3 font-semibold transition-smooth hover:border-google-blue">Explore Projects</a>
           </div>
         </div>

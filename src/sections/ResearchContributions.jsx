@@ -3,7 +3,7 @@ import { publications } from "../data/profile";
 
 const presentations = [
   { title: "IITCEE 2025", detail: "Presented the student dropout mitigation research at the IEEE IITCEE conference, Bengaluru, January 2025.", status: "Conference presentation completed" },
-  { title: "ICAIMIS 2026", detail: "Presented research at the International Conference on Leveraging Artificial Intelligence for Multidisciplinary Innovation and Sustainability on 23 January 2026.", status: "Presentation completed · Publication pending" },
+  { title: "Review of Supply Chain Management Practices in Pharmacies and Small-Scale Clinics", detail: "Presented at the International Conference on Leveraging Artificial Intelligence for Multidisciplinary Innovation and Sustainability (ICAIMIS 2026) on 23 January 2026.", status: "Conference presentation completed; publication pending" },
 ];
 const service = [
   { title: "Global Symposium on Emerging and Communication Technologies", role: "Reviewer", year: "2026" },

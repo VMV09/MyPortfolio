@@ -111,7 +111,7 @@ Most visible portfolio content is stored directly in React section files or smal
 - Hero copy and research calls to action: `src/sections/Hero.jsx`
 - SEO title, description, and published routes: `src/data/siteMetadata.js`
 
-Images, certificates and project screenshots live in `public/`. CV downloads are hidden until an approved PDF matching the confirmed academic record is available.
+Images, certificates and project screenshots live in `public/`. The approved academic CV is served at `/cv.pdf` and linked from the hero and navigation.
 
 Original photos stay in `public/` for editing. Before development or a build, referenced images are converted to responsive WebP variants in the ignored `.cache/portfolio-media/` directory. Components use `ResponsiveImage` to select the appropriate variant. Production includes the optimized, content-hashed variants, résumé, favicon, and share image; originals, unused media, operating-system metadata, and repository documents such as `Logging Ideas.docx` are excluded. To add media, use a literal source path in a source/data file, then restart development or rebuild to regenerate the manifest. Missing source images are reported for content review and are not replaced with unrelated images.
 

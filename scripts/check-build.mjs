@@ -14,6 +14,7 @@ async function walk(folder) {
 }
 const files = await walk(directory);
 assert.ok(!files.some((file) => /(?:^|\/)(?:\.DS_Store|desktop\.ini|Thumbs\.db|vite\.svg|react\.svg)$/.test(file)), "Incidental files must not be deployed.");
+assert.deepEqual(files.filter((file) => file.endsWith(".pdf")).map((file) => path.relative(directory, file)).sort(), ["cv.pdf"], "Only the approved academic CV may be deployed as a PDF.");
 for (const pathname of publishedPaths) {
   const html = await read(pathname === "/" ? "index.html" : `${pathname.slice(1)}/index.html`);
   assert.ok(html.includes('property="og:title"'), `Missing share metadata: ${pathname}`);
@@ -23,7 +24,7 @@ for (const pathname of publishedPaths) {
   for (const script of scripts) await stat(path.join(directory, script.slice(1)));
 }
 assert.ok((await read("404.html")).includes("noindex,follow"), "Missing page must not be indexed.");
-for (const filename of ["favicon.svg", "social-preview.jpg", "robots.txt"]) await stat(path.join(directory, filename));
+for (const filename of ["favicon.svg", "cv.pdf", "social-preview.jpg", "robots.txt"]) await stat(path.join(directory, filename));
 const manifest = JSON.parse(await readFile(".cache/portfolio-media/manifest.json", "utf8"));
 for (const image of Object.values(manifest)) {
   for (const variant of image.variants) await stat(path.join(directory, variant.src.slice(1)));

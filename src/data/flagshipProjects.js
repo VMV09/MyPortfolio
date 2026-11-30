@@ -34,7 +34,7 @@ export const flagshipProjects = [
     ],
     description:
       "A centralised administrative platform for institutional records, reporting workflows, validation, and department-level operational visibility.",
-    techStack: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "REST APIs", "Role-based flows"],
+    techStack: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "REST APIs", "Role-based flows"],
     systemGroups: [
       { label: "Frontend", items: ["React", "Tailwind"] },
       { label: "Backend", items: ["Node.js", "Express.js"] },
@@ -61,7 +61,7 @@ export const flagshipProjects = [
       { title: "Insight Login Page", src: "/projects/project3.png" },
     ],
     architecture:
-      "The system follows a simple dashboard architecture: authenticated inputs, API-backed workflows, MongoDB persistence, and reporting views for administrative users.",
+      "The final application uses React for the interface, Node.js and Express.js for API-backed administrative workflows, and MongoDB for institutional records and reporting. Earlier Python and SQL data work supported the internship’s administrative workflows.",
   },
 ];
 

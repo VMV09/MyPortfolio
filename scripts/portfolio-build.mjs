@@ -29,7 +29,7 @@ export function portfolioBuild(origin) {
         for (const filename of images) {
           this.emitFile({ type: "asset", fileName: `media/${filename}`, source: readFileSync(path.join(cache, filename)) });
         }
-        for (const filename of ["favicon.svg"]) {
+        for (const filename of ["favicon.svg", "cv.pdf"]) {
           this.emitFile({ type: "asset", fileName: filename, source: readFileSync(path.resolve("public", filename)) });
         }
         this.emitFile({ type: "asset", fileName: "social-preview.jpg", source: readFileSync(path.join(cache, "social-preview.jpg")) });

@@ -4,6 +4,7 @@ export const profile = {
   email: "vishruth.mv10@gmail.com",
   linkedin: "https://www.linkedin.com/in/vishruth-mv-4482a11b6",
   github: "https://github.com/VMV09",
+  cvUrl: "/cv.pdf",
   cgpa: "9.39/10.00",
   education: "B.N.M. Institute of Technology, Bengaluru, India",
   degree: "Bachelor of Engineering in Computer Science and Engineering",
@@ -37,7 +38,7 @@ export const experiences = [
   ] },
   { period: "May 2026 – September 2026", role: "Product Engineer", company: "DecisionX", logo: "/companies/decisionx.png", bullets: [
     "Contributed to an LLM and agent evaluation framework for systematically benchmarking model responses and agent workflows, improving reliability, reasoning quality and production readiness across enterprise use cases.",
-    "Improved Spider 2.0-Lite performance by strengthening multi-agent orchestration, contextual reasoning and database interaction capabilities for reliable execution across complex enterprise schemas.",
+    "Improved Spider 2.0 performance by strengthening multi-agent orchestration, contextual reasoning and database interaction capabilities for reliable execution across complex enterprise schemas.",
     "Built enterprise integrations, including a Salesforce connector, enabling AI workflows to access and operate on structured business data across external systems.",
   ] },
   { period: "August 2025 – December 2025", role: "Technical Intern – Automation & Data Systems", company: "Alstom Transport India Limited", logo: "/companies/alstom.png", bullets: [
@@ -45,19 +46,19 @@ export const experiences = [
     "Built validation and reporting modules supporting data integrity in safety-critical railway signalling workflows across more than 100 projects.",
     "Improved tool compatibility and error handling, reducing macro-related failures by 80% and increasing overall system adoption.",
   ] },
-  { period: "December 2024 – June 2025", role: "Project Intern / Deputy Team Lead", company: "Department of Pre-University Education, Bengaluru South", logo: "/companies/puboard.jpg", bullets: [
-    "Contributed to INSIGHT, an institutional administrative system serving over 400 colleges, including migration from PHP and SQL to the MERN stack to address scalability and latency constraints.",
-    "Coordinated requirements with government stakeholders and translated operational needs into technical milestones.",
-    "Contributed to testing, deployment and user training. Subsequent launch activities are documented separately from the internship period.",
+  { period: "December 2024 – June 2025", role: "Project Intern", company: "Deputy Director – Bengaluru South, Department of Pre-University, Government of Karnataka", logo: "/companies/puboard.jpg", bullets: [
+    "Designed and implemented administrative software managing data for over 400 colleges under SDLC guidelines, including Python and SQL data retrieval functions.",
+    "Led requirement discovery and stakeholder alignment with government officers, translating operational requirements into technical deliverables.",
+    "Designed test cases, debugged system errors and optimised data retrieval functions, reducing query latency by 60%.",
   ] },
 ];
 
 export const competencyGroups = {
   Programming: ["Python", "SQL", "C++"],
   "Software engineering": ["Data structures and algorithms", "Object-oriented programming", "SDLC", "Agile development", "Testing", "Debugging", "Code review"],
-  "Database engineering": ["MySQL", "PostgreSQL", "SQLite", "MongoDB", "Schema design", "Query optimisation"],
-  "Backend and systems": ["FastAPI", "Flask", "React", "Node.js", "RESTful APIs", "Authentication", "System integration"],
-  "DevOps and infrastructure": ["Docker", "Git", "GitHub Actions", "CI/CD"],
-  "AI systems": ["Machine learning", "NLP", "LLM evaluation", "Agent evaluation"],
+  "Database engineering": ["MySQL", "PostgreSQL", "SQLite", "MongoDB", "Schema design", "Data modelling", "Database integration", "Query optimisation"],
+  "Backend and systems": ["System design and microservices", "CRUD", "API design and versioning", "FastAPI", "Flask", "React", "Node.js", "RESTful APIs", "Authentication and authorisation", "Request validation", "Middleware", "System integration"],
+  "DevOps and infrastructure": ["Docker", "Git", "GitHub Actions", "CI/CD", "AWS", "GCP", "Azure ML", "Server, serverless and on-premises deployment"],
+  "AI systems": ["Machine learning", "NLP", "Autonomous agent development", "Intent resolution", "Reasoning systems", "Enterprise ontology engineering", "LLM evaluation", "Agent evaluation", "LangChain"],
   "Computational methods": ["Time-series forecasting", "Ensemble learning", "Dynamic programming", "Probabilistic modelling", "Pandas", "NumPy", "Matplotlib"],
 };

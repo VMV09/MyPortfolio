@@ -1,6 +1,7 @@
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { createPortal } from "react-dom";
+import { profile } from "../data/profile";
 
 const navLinks = [
   { href: "/#about", id: "about", label: "About" },
@@ -108,6 +109,7 @@ export const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-3">
+            <a href={profile.cvUrl} download="Vishruth_M_V_CV.pdf" className="rounded-xl bg-cta px-4 py-2 text-sm font-semibold text-cta-foreground transition-smooth hover:opacity-90">Download CV</a>
             <button
               onClick={toggleTheme}
               className="p-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-hairline/5 transition-smooth border border-hairline/5"
@@ -155,6 +157,7 @@ export const Navbar = () => {
                 {link.label}
               </a>
             ))}
+            <a href={profile.cvUrl} download="Vishruth_M_V_CV.pdf" onClick={() => setIsMobileMenuOpen(false)} className="rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground">Download CV</a>
             <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full max-w-xs mt-4 rounded-xl p-4">Get In Touch</a>
           </div>
         </div>,

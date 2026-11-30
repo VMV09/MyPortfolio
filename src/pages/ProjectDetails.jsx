@@ -212,9 +212,9 @@ export const ProjectDetails = ({ slug }) => {
               <p className="mt-5 text-sm leading-relaxed text-text-secondary">{project.architecture}</p>
             </div>
             <div className="rounded-xl border border-dashed border-hairline/[0.12] bg-hairline/[0.02] p-5">
-              <p className="text-sm font-semibold text-text-primary">Architecture image placeholder</p>
+              <p className="text-sm font-semibold text-text-primary">Final application stack</p>
               <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                Space reserved for a diagram or system screenshot without making the case study visually heavy.
+                React interface · Node.js and Express.js APIs · MongoDB records and reporting.
               </p>
             </div>
           </div>
