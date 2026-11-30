@@ -12,7 +12,7 @@ export function updatePageMetadata(pathname) {
     "og:type": "website",
     "og:url": `${origin}${page.path}`,
     "og:image": `${origin}/social-preview.jpg`,
-    "og:image:alt": "Vishruth M V presenting research",
+    "og:image:alt": "Vishruth M V speaking about intelligent computing and AI systems",
     "twitter:card": "summary_large_image",
     "twitter:title": page.title,
     "twitter:description": page.description,

@@ -1,6 +1,6 @@
 export const profile = {
   name: "Vishruth M V",
-  title: "Software Engineer & AI Researcher",
+  title: "Software Engineer & AI Systems Engineer",
   email: "vishruth.mv10@gmail.com",
   linkedin: "https://www.linkedin.com/in/vishruth-mv-4482a11b6",
   github: "https://github.com/VMV09",

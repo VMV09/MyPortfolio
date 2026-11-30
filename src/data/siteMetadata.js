@@ -1,8 +1,8 @@
 import { engagementEvents } from "./events.js";
 import { flagshipProjects } from "./flagshipProjects.js";
 
-export const siteTitle = "Vishruth M V | Software Engineer & AI Researcher";
-export const siteDescription = "Computer science engineer working across intelligent systems, software engineering, algorithmic optimisation and applied research. Explore research publications, technical projects and academic contributions.";
+export const siteTitle = "Vishruth M V | Software Engineer & AI Systems Engineer";
+export const siteDescription = "Software engineer and AI systems engineer interested in intelligent computing, algorithmic optimisation and applied research. Explore publications, technical projects and academic contributions.";
 export const publishedPaths = ["/", ...engagementEvents.map((event) => `/events/${event.slug}`),
   ...flagshipProjects.map((project) => `/projects/${project.slug}`)];
 

@@ -13,7 +13,7 @@ export function renderPageHtml(html, pathname, origin) {
     "og:site_name": "Vishruth M V",
     "og:title": page.title,
     "og:description": page.description,
-    "og:image:alt": "Vishruth M V presenting research",
+    "og:image:alt": "Vishruth M V speaking about intelligent computing and AI systems",
     "twitter:card": "summary_large_image",
     "twitter:title": page.title,
     "twitter:description": page.description,

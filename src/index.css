@@ -294,6 +294,12 @@
   white-space: nowrap;
 }
 
+@media (max-width: 639px) {
+  .hero-greeting {
+    white-space: normal;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

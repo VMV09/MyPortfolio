@@ -6,7 +6,7 @@ export const Hero = () => (
   <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
     <div className="section-container relative z-10 w-full">
       <div className="grid items-center gap-16 lg:grid-cols-2">
-        <div className="space-y-9">
+        <div className="min-w-0 space-y-9">
           <h1 className="hero-title"><span className="hero-greeting">Hey, I'm {profile.name}</span><br /><TextType text={[profile.title, "AI Systems Developer", "Computer Science Researcher", "Technical Presenter"]} typingSpeed={100} deletingSpeed={50} pauseDuration={1500} /></h1>
           <p className="max-w-xl text-lg leading-8 text-text-secondary">{profile.introduction}</p>
           <div className="flex flex-wrap gap-3">
