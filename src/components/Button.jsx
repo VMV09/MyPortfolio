@@ -16,7 +16,7 @@ export const Button = ({
 
   const variantClasses = {
     primary: "btn-primary",
-    outline: "border border-glass-border glass hover:bg-white/5",
+    outline: "border border-glass-border glass hover:bg-hairline/5",
   };
 
   const classes = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;

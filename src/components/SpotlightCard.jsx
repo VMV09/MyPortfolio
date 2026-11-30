@@ -43,7 +43,7 @@ export const SpotlightCard = ({
             onBlur={handleBlur}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className={`relative rounded-3xl border border-white/5 bg-surface overflow-hidden p-8 transition-colors duration-500 hover:border-white/10 ${className}`}
+            className={`relative rounded-3xl border border-hairline/5 bg-surface overflow-hidden p-8 transition-colors duration-500 hover:border-hairline/10 ${className}`}
         >
             <div
                 className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"

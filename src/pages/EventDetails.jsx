@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   Calendar,
@@ -11,6 +11,9 @@ import {
 } from "lucide-react";
 import { EventCard } from "@/components/events/EventCard";
 import { getEventBySlug, getRelatedEvents, proofTypeIcons } from "@/data/events";
+import { withAlpha } from "../lib/colors";
+import { optimizedImageUrl } from "../lib/images";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 
 const SectionHeader = ({ eyebrow, title, accent }) => (
   <div className="mb-8 space-y-3">
@@ -70,10 +73,11 @@ const Lightbox = ({ item, onClose }) => {
         className="max-w-5xl w-full animate-event-rise"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03] shadow-2xl">
-          <img
+        <div className="relative overflow-hidden rounded-[20px] border border-hairline/10 bg-hairline/[0.03] shadow-2xl">
+          <ResponsiveImage
             src={item.src}
             alt={item.title}
+            sizes="(min-width: 1088px) 1024px, calc(100vw - 32px)"
             className="w-full max-h-[78vh] object-contain bg-black/30"
           />
           <div className="absolute left-0 right-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
@@ -90,34 +94,39 @@ const Lightbox = ({ item, onClose }) => {
 
 const Gallery = ({ event }) => {
   const [selected, setSelected] = useState(null);
+  const images = event.images || [];
+
+  if (images.length === 0) return null;
 
   return (
     <section className="section-container !py-14 relative">
       <SectionHeader eyebrow="Media Gallery" title="Moments & Materials" accent={event.color} />
       <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[170px] gap-3 md:gap-4">
-        {event.images.map((image, index) => (
+        {images.map((image, index) => (
           <button
             key={`${image.title}-${index}`}
             type="button"
-            className={`reveal group relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03] shadow-lg transition-smooth hover:-translate-y-1 ${
+            className={`group relative overflow-hidden rounded-[20px] border border-hairline/10 bg-hairline/[0.03] shadow-lg transition-smooth hover:-translate-y-1 ${
               image.span || ""
             }`}
             style={{
-              transitionDelay: `${index * 70}ms`,
               boxShadow: `0 0 0 rgba(0,0,0,0)`,
             }}
             onClick={() => setSelected(image)}
           >
-            <img
+            <ResponsiveImage
               src={image.src}
               alt={image.title}
               loading="lazy"
+              sizes={image.span?.includes("md:col-span-2")
+                ? "(min-width: 1280px) 608px, (min-width: 768px) calc(50vw - 40px), calc(50vw - 30px)"
+                : "(min-width: 1280px) 292px, (min-width: 768px) calc(25vw - 28px), calc(50vw - 30px)"}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div
               className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               style={{
-                background: `radial-gradient(circle at 50% 20%, ${event.color}35, transparent 55%)`,
+                background: `radial-gradient(circle at 50% 20%, ${withAlpha(event.color, 0.21)}, transparent 55%)`,
               }}
             />
             <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-left">
@@ -143,17 +152,16 @@ const Highlights = ({ event }) => (
   <section className="section-container !py-14 relative">
     <SectionHeader eyebrow="Event Highlights" title="Signal Points" accent={event.color} />
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {event.highlights.map((highlight, index) => {
+      {event.highlights.map((highlight) => {
         const Icon = highlight.icon;
         return (
           <div
             key={highlight.title}
-            className="reveal premium-card !p-5 rounded-[20px] group"
-            style={{ transitionDelay: `${index * 80}ms` }}
+            className="premium-card !p-5 rounded-[20px] group"
           >
             <div
               className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5 shadow-lg transition-transform duration-500 group-hover:scale-110"
-              style={{ backgroundColor: `${event.color}15`, color: event.color }}
+              style={{ backgroundColor: withAlpha(event.color, 0.08), color: event.color }}
             >
               <Icon className="w-5 h-5" />
             </div>
@@ -183,34 +191,34 @@ const Proof = ({ event }) => {
     <section className="section-container !py-14 relative">
       <SectionHeader eyebrow="Certifications & Proof" title="Documents" accent={event.color} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {certificates.map((document, index) => {
+        {certificates.map((document) => {
         const Icon = proofTypeIcons[document.type] || proofTypeIcons.default;
         const isPdf = document.src.endsWith(".pdf");
 
         return (
           <a
             key={document.title}
-            href={document.src}
+            href={isPdf ? document.src : optimizedImageUrl(document.src)}
             target="_blank"
             rel="noopener noreferrer"
-            className="reveal group premium-card !p-4 rounded-[20px] flex gap-4 items-center"
-            style={{ transitionDelay: `${index * 80}ms` }}
+            className="group premium-card !p-4 rounded-[20px] flex gap-4 items-center"
           >
-            <div className="relative w-20 h-24 rounded-2xl overflow-hidden border border-white/10 bg-white/[0.04] shrink-0">
+            <div className="relative w-20 h-24 rounded-2xl overflow-hidden border border-hairline/10 bg-hairline/[0.04] shrink-0">
               {isPdf ? (
                 <div
                   className="h-full w-full flex items-center justify-center"
                   style={{
-                    background: `radial-gradient(circle at 50% 0%, ${event.color}30, transparent 65%)`,
+                    background: `radial-gradient(circle at 50% 0%, ${withAlpha(event.color, 0.19)}, transparent 65%)`,
                   }}
                 >
                   <FileText className="w-8 h-8" style={{ color: event.color }} />
                 </div>
               ) : (
-                <img
+                <ResponsiveImage
                   src={document.thumbnail || document.src}
                   alt={document.title}
                   loading="lazy"
+                  sizes="80px"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               )}
@@ -238,11 +246,10 @@ const Proof = ({ event }) => {
 
 export const EventDetails = ({ slug }) => {
   const event = getEventBySlug(slug);
-  const related = useMemo(() => getRelatedEvents(slug), [slug]);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [slug]);
+  const related = getRelatedEvents(slug);
+  const heroBackgroundImage = event?.heroImage
+    ? `linear-gradient(135deg, rgba(10,10,10,0.92), rgba(10,10,10,0.52)), url(${optimizedImageUrl(event.heroImage)})`
+    : `linear-gradient(135deg, ${withAlpha(event?.color || "var(--google-blue)", 0.19)}, rgba(255,255,255,0.025) 38%, rgba(10,10,10,0.94))`;
 
   if (!event) {
     return (
@@ -282,7 +289,7 @@ export const EventDetails = ({ slug }) => {
             <div
               className="absolute inset-0 opacity-90"
               style={{
-                backgroundImage: `linear-gradient(135deg, rgba(10,10,10,0.92), rgba(10,10,10,0.52)), url(${event.heroImage})`,
+                backgroundImage: heroBackgroundImage,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
@@ -290,18 +297,26 @@ export const EventDetails = ({ slug }) => {
             <div
               className="absolute inset-0 opacity-70"
               style={{
-                background: `radial-gradient(circle at 20% 20%, ${event.color}45, transparent 32%), linear-gradient(180deg, transparent, rgba(10,10,10,0.88))`,
+                background: `radial-gradient(circle at 20% 20%, ${withAlpha(event.color, 0.27)}, transparent 32%), linear-gradient(180deg, transparent, rgba(10,10,10,0.88))`,
               }}
             />
             <div className="relative z-10">
+              {!event.heroImage && (
+                <div
+                  className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-hairline/10 bg-hairline/[0.045] shadow-2xl"
+                  style={{ color: event.color }}
+                >
+                  <event.icon className="h-8 w-8" />
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <span
-                  className="px-3 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase border border-white/10 bg-white/10 backdrop-blur-xl"
+                  className="px-3 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase border border-hairline/10 bg-hairline/10 backdrop-blur-xl"
                   style={{ color: event.color }}
                 >
                   {event.role}
                 </span>
-                <span className="px-3 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase border border-white/10 bg-black/20 text-text-secondary">
+                <span className="px-3 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] uppercase border border-hairline/10 bg-black/20 text-text-secondary">
                   {event.type}
                 </span>
               </div>
@@ -318,7 +333,7 @@ export const EventDetails = ({ slug }) => {
             <div>
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                style={{ backgroundColor: `${event.color}15`, color: event.color }}
+                style={{ backgroundColor: withAlpha(event.color, 0.08), color: event.color }}
               >
                 <event.icon className="w-7 h-7" />
               </div>
@@ -340,7 +355,7 @@ export const EventDetails = ({ slug }) => {
               {event.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-white/10 bg-white/[0.04]"
+                  className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-hairline/10 bg-hairline/[0.04]"
                 >
                   {tag}
                 </span>
@@ -352,7 +367,7 @@ export const EventDetails = ({ slug }) => {
 
       <div className="event-section-divider" />
       <Gallery event={event} />
-      <div className="event-section-divider" />
+      {(event.images || []).length > 0 && <div className="event-section-divider" />}
       <Highlights event={event} />
       <div className="event-section-divider" />
       <Proof event={event} />
@@ -360,8 +375,8 @@ export const EventDetails = ({ slug }) => {
       <section className="section-container !pt-14 relative">
         <SectionHeader eyebrow="Related Engagements" title="Continue Exploring" accent={event.color} />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {related.map((item, index) => (
-            <EventCard key={item.slug} event={item} index={index} compact />
+          {related.map((item) => (
+            <EventCard key={item.slug} event={item} compact />
           ))}
         </div>
       </section>

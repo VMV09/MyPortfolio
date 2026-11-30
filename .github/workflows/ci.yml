@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [ main ]
   push:
-    branches: [ vishruth ]
+    branches: [ main, vishruth ]
 
 jobs:
   build:
@@ -17,14 +17,25 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version-file: '.nvmrc'
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run lint
-        run: npm run lint --if-present
+        run: npm run lint
+
+      - name: Test routing and production metadata
+        run: npm test
+
+      - name: Audit dependencies
+        run: npm audit
 
       - name: Build project
         run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.PORTFOLIO_SITE_URL }}
+
+      - name: Verify deployment artifacts
+        run: npm run check:build

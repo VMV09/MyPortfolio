@@ -33,7 +33,7 @@ export const flagshipProjects = [
       },
     ],
     description:
-      "A centralized administrative platform for institutional records, reporting workflows, validation, and department-level operational visibility.",
+      "A centralised administrative platform for institutional records, reporting workflows, validation, and department-level operational visibility.",
     techStack: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "REST APIs", "Role-based flows"],
     systemGroups: [
       { label: "Frontend", items: ["React", "Tailwind"] },
@@ -41,21 +41,19 @@ export const flagshipProjects = [
       { label: "Database", items: ["MongoDB"] },
       { label: "Infrastructure", items: ["REST APIs", "Role-based workflows"] },
     ],
-    links: {
-      live: "https://ddpusouth.co.in",
-    },
+    links: {},
     overview: [
       {
         title: "Problem",
-        body: "Administrative data and reporting work were fragmented across repeated manual processes, across 400+ Pre-Univeristy Colleges and the Office of the Deputy Director of South Bengaluru.",
+        body: "Administrative data and reporting work were fragmented across repeated manual processes, across 400+ Pre-University Colleges and the Office of the Deputy Director of South Bengaluru.",
       },
       {
         title: "Solution",
-        body: "Built a unified data governance and administrative managementsystem for searchable records, reporting views, validation, and cleaner operational handoffs.",
+        body: "Built a unified data governance and administrative management system for searchable records, reporting views, validation, and cleaner operational handoffs.",
       },
       {
         title: "Impact",
-        body: "Reduced friction in recurring workflows, manual and hardcopy document verification, audiability, transparency and improved visibility for department-level coordination.",
+        body: "Reduced friction in recurring workflows, manual and hardcopy document verification, auditability, transparency and improved visibility for department-level coordination.",
       },
     ],
     screenshots: [

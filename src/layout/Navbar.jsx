@@ -1,19 +1,15 @@
-import { Button } from "@/components/Button";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 
 const navLinks = [
   { href: "/#about", id: "about", label: "About" },
   { href: "/#experience", id: "experience", label: "Experience" },
-  { href: "/#seminars", id: "seminars", label: "Engagements" },
-  {
-    href: "/#research-academic-contributions",
-    id: "research-academic-contributions",
-    label: "Research & Academic Contributions",
-  },
+  { href: "/#research-academic-contributions", id: "research-academic-contributions", label: "Research" },
   { href: "/#projects", id: "projects", label: "Projects" },
+  { href: "/#seminars", id: "seminars", label: "Academic Engagements" },
   { href: "/#achievements", id: "achievements", label: "Achievements" },
-  { href: "/#social", id: "social", label: "Social" },
+  { href: "/#leadership", id: "leadership", label: "Leadership" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ];
 
@@ -23,7 +19,7 @@ export const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [activeSection, setActiveSection] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [theme] = useState(localStorage.getItem("theme") || "dark");
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -31,13 +27,15 @@ export const Navbar = () => {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
+
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      setScrollProgress((winScroll / height) * 100);
+      setScrollProgress(height > 0 ? (winScroll / height) * 100 : 0);
 
       if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
         setIsVisible(false);
@@ -65,11 +63,18 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isVisible ? "translate-y-0" : "-translate-y-full"
         } ${isScrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-white/5 py-3"
+          ? "bg-background/80 backdrop-blur-xl border-b border-hairline/5 py-3"
           : "bg-transparent py-6"
         }`}
     >
@@ -83,8 +88,8 @@ export const Navbar = () => {
           VMV<span className="text-google-blue">.</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-4">
-          <div className="glass rounded-full px-2 py-1.5 flex items-center gap-1 border-white/5">
+        <div className="hidden xl:flex items-center gap-4">
+          <div className="glass rounded-full px-2 py-1.5 flex items-center gap-1 border-hairline/5">
             {navLinks.map((link, index) => {
               const isActive = activeSection === link.id;
               return (
@@ -93,7 +98,7 @@ export const Navbar = () => {
                   key={index}
                   className={`px-3 py-2 text-xs font-medium rounded-full transition-smooth ${isActive
                     ? "bg-google-blue text-white shadow-lg shadow-google-blue/20"
-                    : "text-text-secondary hover:text-text-primary hover:bg-white/5"
+                    : "text-text-secondary hover:text-text-primary hover:bg-hairline/5"
                     }`}
                 >
                   {link.label}
@@ -103,46 +108,58 @@ export const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-2.5 rounded-xl bg-white text-black text-sm font-semibold hover:bg-gray-200 transition-smooth group shadow-lg shadow-white/10"
+            <button
+              onClick={toggleTheme}
+              className="p-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-hairline/5 transition-smooth border border-hairline/5"
+              aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
             >
-              Resume
-            </a>
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+            </button>
+
           </div>
         </div>
 
-        <div className="md:hidden flex items-center gap-4">
+        <div className="xl:hidden flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="p-2 text-text-secondary hover:text-text-primary rounded-lg transition-colors"
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+          >
+            {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
 
           <button
-            className="p-2 text-text-primary hover:bg-white/5 rounded-lg transition-colors border-white/5 border"
+            className="p-2 text-text-primary hover:bg-hairline/5 rounded-lg transition-colors border-hairline/5 border"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </nav>
 
-      <div className={`fixed inset-0 top-[72px] bg-background/95 backdrop-blur-2xl z-40 md:hidden transition-all duration-500 transform ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}>
-        <div className="flex flex-col items-center justify-center h-full gap-8 p-6 text-center">
-          {navLinks.map((link, index) => (
-            <a
-              href={link.href}
-              key={index}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-3xl font-bold text-text-secondary hover:text-google-blue transition-smooth"
-            >
-              {link.label}
-            </a>
-          ))}
-          <Button size="lg" className="btn-primary w-full max-w-xs mt-4">
-            Get In Touch
-          </Button>
-        </div>
-      </div>
+      {createPortal(
+        <div
+          className={`fixed inset-0 top-[72px] bg-background/95 backdrop-blur-2xl z-40 xl:hidden transition-all duration-500 transform ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+            }`}
+          inert={!isMobileMenuOpen}
+        >
+          <div className="flex flex-col items-center justify-center h-full gap-4 overflow-y-auto p-6 text-center">
+            {navLinks.map((link, index) => (
+              <a
+                href={link.href}
+                key={index}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-xl font-bold text-text-secondary hover:text-google-blue transition-smooth"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full max-w-xs mt-4 rounded-xl p-4">Get In Touch</a>
+          </div>
+        </div>,
+        document.body
+      )}
     </header>
   );
 };

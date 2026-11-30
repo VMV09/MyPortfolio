@@ -13,6 +13,11 @@ dist-ssr
 *.local
 .env
 .env.local
+.env.*
+!.env.example
+.cache/
+desktop.ini
+Thumbs.db
 
 # Editor directories and files
 .vscode/*

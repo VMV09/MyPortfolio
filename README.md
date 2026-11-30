@@ -6,38 +6,39 @@ Repository: https://github.com/VMV09/MyPortfolio
 
 ## Project Overview
 
-This project is a React single-page portfolio application powered by Vite. It includes a custom in-app routing layer for detail pages, animated section reveals, responsive portfolio sections, downloadable resume support, and an EmailJS-powered contact form.
+This project is a React single-page portfolio application powered by Vite. It includes a custom in-app routing layer for detail pages, CSS animations, responsive portfolio sections, research and academic sections, and direct email contact.
 
 The site is structured around these major sections:
 
-- Hero introduction with skills marquee and resume download
+- Research-oriented hero introduction
 - About, experience, seminars, achievements, and social presence
 - Flagship project case study pages under `/projects/:slug`
 - Event detail pages under `/events/:slug`
 - Publications and research links
-- Contact form with EmailJS integration
+- Direct email and professional profile links
 
 ## Tech Stack
 
 - React 19
-- Vite using `rolldown-vite`
+- Vite 7
 - Tailwind CSS 4
-- Framer Motion and GSAP for animation support
+- CSS animations and lightweight React typing effects
 - Lucide React for icons
-- EmailJS for contact-form delivery
+- Direct email contact
 - ESLint for code quality checks
+- Sharp for build-time responsive WebP images
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 20 or newer recommended
+- Node.js 24 (see `.nvmrc` and `package.json`)
 - npm
 
 ### Installation
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Local Development
@@ -70,26 +71,24 @@ npm run lint
 
 ## Environment Variables
 
-The contact form uses EmailJS. Create a local `.env` file from `.env.example`:
+Set `VITE_SITE_URL` in `.env` to the production HTTPS origin when building locally. The contact section uses a direct email link.
 
-```bash
-VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
-```
-
-If these values are missing, the contact form will show a fallback message asking visitors to email directly.
+`VITE_SITE_URL` is your final HTTPS origin, without a subpath, query, or fragment. The build also detects Netlify's `URL` or Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Set `VITE_SITE_URL` explicitly when using a custom domain. With no origin configured, local builds still work, but canonical URLs and the sitemap are omitted; `npm run check:release` rejects that output. These values are read at build time, so rebuild after changing them.
 
 ## Repository Structure
 
 ```text
 .
-|-- public/                  Static images, resume, project media, icons
+|-- public/                  Original media and favicon
+|-- scripts/                 Image preparation, HTML metadata, build checks
+|-- tests/                   Routing and production-metadata checks
 |-- src/
 |   |-- components/          Reusable UI components
 |   |-- components/events/   Event card components
 |   |-- data/                Portfolio data for events, projects, publications
 |   |-- layout/              Navbar and footer
+|   |-- hooks/               Browser-history navigation
+|   |-- lib/                 Navigation, colors, media, metadata helpers
 |   |-- pages/               Detail views for projects and events
 |   |-- sections/            Main homepage sections
 |   |-- App.jsx              App composition and lightweight routing
@@ -106,13 +105,15 @@ Most visible portfolio content is stored directly in React section files or smal
 
 - Flagship project detail content: `src/data/flagshipProjects.js`
 - Event detail content: `src/data/events.js`
-- Publication entries: `src/data/publicationevent.js`
+- Research contributions: `src/data/researchContributions.js`
 - Featured project cards: `src/sections/Projects.jsx`
 - Contact details and form behavior: `src/sections/Contact.jsx`
-- Hero copy, resume button, and skill list: `src/sections/Hero.jsx`
-- SEO title and description: `index.html`
+- Hero copy and research calls to action: `src/sections/Hero.jsx`
+- SEO title, description, and published routes: `src/data/siteMetadata.js`
 
-Images, certificates, project screenshots, and the resume live in `public/`. Files placed there are served from the site root, so `public/resume.pdf` is referenced as `/resume.pdf`.
+Images, certificates and project screenshots live in `public/`. CV downloads are hidden until an approved PDF matching the confirmed academic record is available.
+
+Original photos stay in `public/` for editing. Before development or a build, referenced images are converted to responsive WebP variants in the ignored `.cache/portfolio-media/` directory. Components use `ResponsiveImage` to select the appropriate variant. Production includes the optimized, content-hashed variants, résumé, favicon, and share image; originals, unused media, operating-system metadata, and repository documents such as `Logging Ideas.docx` are excluded. To add media, use a literal source path in a source/data file, then restart development or rebuild to regenerate the manifest. Missing source images are reported for content review and are not replaced with unrelated images.
 
 ## Routing Notes
 
@@ -124,11 +125,28 @@ The app does not use `react-router`. Internal navigation is handled in `src/App.
 
 When adding new events or projects, make sure each item has a unique `slug` and that links use the matching path.
 
+Detail-page JavaScript loads only when needed. Each published event/project receives its own HTML shell with page-specific title, description, Open Graph/social tags, and canonical URL. Client navigation updates the same metadata and restores history scroll positions. Unknown URLs render the portfolio missing-page screen; configured hosts return HTTP 404 for them.
+
 ## Deployment Notes
 
-This project can be deployed to any static hosting provider that supports Vite builds, such as Vercel, Netlify, GitHub Pages, or similar platforms.
+Netlify and Vercel configuration files are included. Both build into `dist`, serve generated detail-page URLs directly, cache hashed assets, and send unknown URLs to `404.html` with status 404. Configure the host to use Node.js 24 and set the environment variables above. Connect the Git repository and select your production branch when you are ready to deploy.
 
-For hosts that serve deep links directly, configure fallback routing to `index.html` so `/events/:slug` and `/projects/:slug` work after refresh.
+Before release, run:
+
+```bash
+npm ci
+npm run lint
+npm test
+npm audit
+npm run build
+npm run check:release
+```
+
+`robots.txt`, `sitemap.xml`, and canonical URLs are generated from the production origin and published routes. Verify the final HTTPS domain, résumé download, refresh on a detail URL, missing-page status, and contact delivery on the hosting preview before publishing. The repository CI uses Node.js 24, `npm ci`, lint, tests, an audit, and build checks. Set the GitHub repository variable `PORTFOLIO_SITE_URL` to your final origin if you want canonical metadata in CI artifacts.
+
+The current configuration assumes hosting at the domain root. A GitHub Pages repository subpath requires additional base-path and route/asset changes; deploying this configuration unchanged under `/MyPortfolio/` is not supported. `npm run preview` is for local verification, not a public production server.
+
+When committing, include new source components and referenced media (including `ResearchPortrait.jsx` and the Cisco logo). `.cache`, `node_modules`, and `dist` are regenerated and should stay untracked.
 
 ## Available Scripts
 
@@ -138,3 +156,7 @@ For hosts that serve deep links directly, configure fallback routing to `index.h
 | `npm run build` | Create a production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across the repo |
+| `npm test` | Verify routing, link behavior, and HTML metadata |
+| `npm audit` | Check the complete dependency tree for advisories |
+| `npm run check:build` | Verify route shells, metadata, media, and split bundles |
+| `npm run check:release` | Also require a production canonical URL and sitemap |

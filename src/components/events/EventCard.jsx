@@ -1,26 +1,28 @@
 import { Presentation } from "lucide-react";
+import { withAlpha } from "../../lib/colors";
+import { ResponsiveImage } from "../ResponsiveImage";
 
-export const EventCard = ({ event, index = 0, compact = false }) => {
+export const EventCard = ({ event, compact = false }) => {
   const Icon = event.icon;
 
   return (
     <a
       href={`/events/${event.slug}`}
-      className="reveal group h-full block"
-      style={{ transitionDelay: `${index * 120}ms` }}
+      className="group h-full block"
       aria-label={`Open event details for ${event.title}`}
     >
       <div
-        className={`premium-card relative flex flex-col h-full transition-all duration-500 hover:-translate-y-2 border-white/5 hover:border-white/10 ${
+        className={`premium-card relative flex flex-col h-full transition-all duration-500 hover:-translate-y-2 border-hairline/5 hover:border-hairline/10 ${
           compact ? "p-6" : "p-8"
         }`}
       >
         {!compact && event.heroImage && (
-          <div className="-mx-8 -mt-8 mb-7 overflow-hidden border-b border-white/10 bg-black/20">
-            <img
+          <div className="-mx-8 -mt-8 mb-7 overflow-hidden border-b border-hairline/10 bg-black/20">
+            <ResponsiveImage
               src={event.heroImage}
               alt={`${event.title} preview`}
               loading="lazy"
+              sizes="(min-width: 1024px) 400px, calc(100vw - 48px)"
               className="aspect-[16/9] w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>
@@ -31,7 +33,7 @@ export const EventCard = ({ event, index = 0, compact = false }) => {
             className={`rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 shadow-lg ${
               compact ? "w-12 h-12" : "w-16 h-16"
             }`}
-            style={{ backgroundColor: `${event.color}15`, color: event.color }}
+            style={{ backgroundColor: withAlpha(event.color, 0.08), color: event.color }}
           >
             <Icon className={compact ? "w-6 h-6" : "w-8 h-8"} />
           </div>
@@ -43,7 +45,7 @@ export const EventCard = ({ event, index = 0, compact = false }) => {
 
         <div className="flex items-center gap-3 mb-4 min-w-0">
           <span
-            className="px-3 py-1 rounded-full text-[10px] font-black tracking-widest uppercase border border-white/10 bg-white/5 shrink-0"
+            className="px-3 py-1 rounded-full text-[10px] font-black tracking-widest uppercase border border-hairline/10 bg-hairline/5 shrink-0"
             style={{ color: event.color }}
           >
             {event.year}
@@ -73,12 +75,12 @@ export const EventCard = ({ event, index = 0, compact = false }) => {
           </p>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
+        <div className="mt-8 pt-6 border-t border-hairline/5 flex items-center justify-between">
           <span className="text-[10px] font-medium text-text-muted uppercase tracking-tighter">
             Event Details
           </span>
           <div
-            className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full border border-hairline/10 flex items-center justify-center transition-colors"
             style={{ color: event.color }}
           >
             <Presentation className="w-3 h-3 text-current" />

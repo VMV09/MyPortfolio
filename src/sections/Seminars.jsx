@@ -1,25 +1,7 @@
-import { EventCard } from "@/components/events/EventCard";
-import { engagementEvents } from "@/data/events";
-
-export const Seminars = () => {
-  return (
-    <section className="section-container relative overflow-hidden">
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-google-blue/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-google-red/5 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="mb-20 space-y-4">
-        <span className="text-google-blue font-bold tracking-[0.2em] uppercase text-sm">Community</span>
-        <h2 className="text-5xl md:text-6xl font-bold tracking-tighter">
-          Key <span className="text-text-muted">Engagements</span>
-        </h2>
-        <div className="w-20 h-1 bg-google-blue rounded-full" />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-        {engagementEvents.map((event, idx) => (
-          <EventCard key={event.slug} event={event} index={idx} />
-        ))}
-      </div>
-    </section>
-  );
-};
+const engagements = [
+  { title: "Hidden Markovian Models and their place in the development and advancements in the field of Artificial Intelligence and Generative AI", type: "Two-day technical session", link: "/events/hidden-markov-models-ai" },
+  { title: "Ensemble Learning in Machine Intelligence: Bias-Variance Trade-offs, Model Aggregation, and Generalization", type: "Technical seminar" },
+  { title: "Cloud Computing in the AI Era", type: "Technical seminar" },
+  { title: "Science in Action", type: "Science outreach · Jawaharlal Nehru Planetarium", description: "Presented surface tension concepts for a public learning audience." },
+];
+export const Seminars = () => <section className="section-container relative" aria-labelledby="engagements-title"><span className="text-sm font-bold uppercase tracking-widest text-google-blue">Academic Engagements</span><h2 id="engagements-title" className="mt-4 text-4xl font-bold md:text-6xl">Technical presentations & science communication</h2><p className="mt-5 max-w-3xl leading-7 text-text-secondary">Seminars, research presentations and public outreach. The IITCEE 2025 and ICAIMIS 2026 presentations are described in Research.</p><div className="mt-10 grid gap-5 md:grid-cols-2">{engagements.map((event) => <article key={event.title} className="rounded-xl border border-hairline/10 p-7"><p className="text-xs font-semibold uppercase tracking-wider text-google-blue">{event.type}</p><h3 className="mt-3 text-xl font-semibold leading-snug">{event.title}</h3>{event.description && <p className="mt-3 text-sm text-text-secondary">{event.description}</p>}{event.link && <a href={event.link} className="mt-4 inline-block text-sm text-google-blue">View presentation ↗</a>}</article>)}</div></section>;

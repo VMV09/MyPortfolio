@@ -1,5 +1,6 @@
 import { ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
 import { flagshipProjects } from "@/data/flagshipProjects";
+import { ResponsiveImage } from "../components/ResponsiveImage";
 
 const ProjectLink = ({ href, children, primary = false }) => (
   <a
@@ -7,7 +8,7 @@ const ProjectLink = ({ href, children, primary = false }) => (
     className={`inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[11px] font-medium transition-smooth ${
       primary
         ? "border border-[#7893ad]/30 bg-[#7893ad]/10 text-[#d5e0ea] shadow-[0_0_14px_rgba(120,147,173,0.07)] hover:border-[#9ab0c4]/40 hover:bg-[#7893ad]/14"
-        : "border border-white/6.5 bg-white/[0.014] text-text-secondary/75 hover:border-white/11 hover:bg-white/[0.028] hover:text-text-primary/88"
+        : "border border-hairline/6.5 bg-hairline/[0.014] text-text-secondary/75 hover:border-hairline/11 hover:bg-hairline/[0.028] hover:text-text-primary/88"
     }`}
   >
     {children}
@@ -38,7 +39,7 @@ export const FlagshipProjects = () => {
           </p>
         </div>
 
-        <article className="group overflow-hidden rounded-xl border border-white/7.5 bg-white/[0.022] transition-smooth hover:-translate-y-0.5 hover:border-[#7f9fbd]/20 hover:bg-white/3 hover:shadow-[0_16px_42px_rgba(93,124,154,0.05)]">
+        <article className="group overflow-hidden rounded-xl border border-hairline/7.5 bg-hairline/[0.022] transition-smooth hover:-translate-y-0.5 hover:border-[#7f9fbd]/20 hover:bg-hairline/3 hover:shadow-[0_16px_42px_rgba(93,124,154,0.05)]">
           <div className="grid gap-0 lg:grid-cols-[1.08fr_0.92fr]">
             <div className="flex min-w-0 flex-col justify-between gap-8 p-5 md:p-7 lg:p-8">
               <div>
@@ -64,7 +65,7 @@ export const FlagshipProjects = () => {
               </div>
 
               <div className="space-y-5">
-                <div className="border-t border-white/5.5 pt-5">
+                <div className="border-t border-hairline/5.5 pt-5">
                   <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.12em] text-text-muted/80">
                     Systems
                   </p>
@@ -79,39 +80,40 @@ export const FlagshipProjects = () => {
                   <ProjectLink href={`/projects/${project.slug}`} primary>
                     View Case Study <ArrowUpRight className="h-3 w-3" />
                   </ProjectLink>
-                  <ProjectLink href={project.links.live}>
-                    Experience the Project Here! <ExternalLink className="h-3 w-3" />
+                  <ProjectLink href={`/projects/${project.slug}`}>
+                    Read the Case Study <ExternalLink className="h-3 w-3" />
                   </ProjectLink>
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-white/6 bg-black/10 p-4 md:p-5 lg:border-l lg:border-t-0">
+            <div className="border-t border-hairline/6 bg-black/10 p-4 md:p-5 lg:border-l lg:border-t-0">
               <div className="flex h-full min-h-[300px] flex-col gap-3">
-                <figure className="overflow-hidden rounded-lg border border-white/7.5 bg-white/2.5">
-                  <img
+                <figure className="overflow-hidden rounded-lg border border-hairline/7.5 bg-hairline/2.5">
+                  <ResponsiveImage
                     src={project.previewImage}
                     alt={`${project.title} dashboard preview`}
                     loading="lazy"
+                    sizes="(min-width: 1024px) 500px, calc(100vw - 80px)"
                     className="aspect-16/10 w-full object-cover opacity-85 transition-smooth group-hover:opacity-95"
                   />
                 </figure>
 
                 <div className="grid flex-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-white/6.5 bg-white/1.8 p-4">
+                  <div className="rounded-lg border border-hairline/6.5 bg-hairline/1.8 p-4">
                     <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-text-muted/80">
                       Architecture
                     </p>
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       {["Input", "API", "Data", "Reports"].map((node) => (
-                        <div key={node} className="rounded-md border border-white/6 bg-background/35 px-3 py-2 text-[11px] text-text-secondary/78">
+                        <div key={node} className="rounded-md border border-hairline/6 bg-background/35 px-3 py-2 text-[11px] text-text-secondary/78">
                           {node}
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-white/6 bg-white/1.8 p-4">
+                  <div className="rounded-lg border border-hairline/6 bg-hairline/1.8 p-4">
                     <Layers3 className="h-4 w-4 text-[#9cafbf]/80" />
                     <p className="mt-3 text-sm font-medium text-text-primary/86">Administrative workflow layer</p>
                     <p className="mt-2 text-[12px] leading-6 text-text-secondary/68">

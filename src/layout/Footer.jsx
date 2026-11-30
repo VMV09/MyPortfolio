@@ -17,7 +17,7 @@ export const Footer = () => {
             <a href="/" className="text-xl font-bold tracking-tight">
               VMV<span className="text-primary">.</span>
             </a>
-            <p className="text-sm text-muted-foreground mt-2">
+            <p className="text-sm text-text-secondary mt-2">
               &copy; {currentYear} Vishruth M V. All rights reserved.
             </p>
           </div>
@@ -28,7 +28,7 @@ export const Footer = () => {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="text-sm text-text-secondary hover:text-foreground transition-colors"
               >
                 {link.label}
               </a>
