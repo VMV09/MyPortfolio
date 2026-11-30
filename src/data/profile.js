@@ -37,7 +37,7 @@ export const experiences = [
   ] },
   { period: "May 2026 – September 2026", role: "Product Engineer", company: "DecisionX", logo: "/companies/decisionx.png", bullets: [
     "Contributed to an LLM and agent evaluation framework for systematically benchmarking model responses and agent workflows, improving reliability, reasoning quality and production readiness across enterprise use cases.",
-    "Improved Spider 2.0 performance by strengthening multi-agent orchestration, contextual reasoning and database interaction capabilities for reliable execution across complex enterprise schemas.",
+    "Improved Spider 2.0-Lite performance by strengthening multi-agent orchestration, contextual reasoning and database interaction capabilities for reliable execution across complex enterprise schemas.",
     "Built enterprise integrations, including a Salesforce connector, enabling AI workflows to access and operate on structured business data across external systems.",
   ] },
   { period: "August 2025 – December 2025", role: "Technical Intern – Automation & Data Systems", company: "Alstom Transport India Limited", logo: "/companies/alstom.png", bullets: [
